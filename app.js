@@ -163,6 +163,15 @@
       .toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" });
   }
 
+  function fmtFechaHora(iso) {
+    if (!iso) return "—";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return iso;
+    const fecha = d.toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" });
+    const hora = d.toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" });
+    return fecha + " a las " + hora;
+  }
+
   function fotosHTML() {
     if (!fotos.length) {
       return "<p>No se insertaron fotografías. Si existen, se anexan en físico o por correo citando este oficio.</p>";
@@ -236,7 +245,7 @@
         ? "<p>Se comunica una decisión <strong>ya adoptada por el Consejo de Administración</strong>.</p>"
         : "<p><strong>Este escrito no impone sanción ni multa.</strong></p>"}
       <h3>Hechos</h3>
-      <p>${escapeHtml(data.hechos || "").replace(/\n/g, "<br>")}${data.fecha_hechos ? " (Fecha de los hechos: " + fmtFecha(data.fecha_hechos) + ".)" : ""}</p>
+      <p>${escapeHtml(data.hechos || "").replace(/\n/g, "<br>")}${data.fecha_hechos ? " (Fecha y hora de los hechos: " + fmtFechaHora(data.fecha_hechos) + ".)" : ""}</p>
       <h3>Norma</h3>
       <p>${escapeHtml(norma || "—")}</p>
       <h3>Pruebas</h3>
